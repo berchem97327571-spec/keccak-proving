@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact lambda lane-flip fault frontier of EthLib Keccak: flipping one lane flips exactly the two neighbour columns and its own image (formal)",
+  "claim": "For pinned EthLib KeccakBits theta, rho and pi, flipping every bit of a single input lane (x', y') changes the output bit of pi (rho (theta a)) at (x, y, z) if and only if xy (x + 3y) = xy (x' + 1), or xy (x + 3y) = xy (x' + 4), or xy (x + 3y) = x' and x = y'. The flipped lane moves exactly one column parity, so theta flips the two neighbouring columns at every slice and the flipped lane itself; rho rotates within lanes and pi permutes lanes, so the defect pattern is independent of z and of the state a, with no hypotheses. Exactly 704 of the 1600 output bits flip.",
+  "novelty": "Frontier connection: lambda = pi o rho o theta is the linear layer of every Keccak-f[1600] round, and its fault propagation is the diffusion boundary between the linear layer and chi. This gives the exact flipped-bit set of a whole-lane fault through lambda as a single iff with no hypotheses: the two theta-neighbour columns flip at every lane and slice, the flipped lane's pi-image flips, and nothing else does, for every state. Prior work classifies single-bit faults, sheet faults through a full round, theta output dependency counts, and whether a lane XOR is transported unchanged; none classifies the exact defect pattern of a lane fault through the composed linear layer.",
+  "prior_art": [
+    {
+      "reference": "closed PR #3400 exact single-lane XOR transport through EthLib Keccak pi/rho/theta/lambda: pi transports, rho iff periodic, theta/lambda iff zero",
+      "relationship": "Transport classification: when the output difference is again a single-lane XOR (for lambda only when the lane word is zero). This candidate is the complementary defect classification: for a full lane flip, exactly which output bits change, as an iff on the output coordinates for every state."
+    },
+    {
+      "reference": "open PR #1238 keccak-theta-output-dependency-exact-11 milestone; closed PR #4532 theta determined-column classification",
+      "relationship": "Theta-only dependency/determination counts and rate-determined columns. This candidate composes theta with rho and pi and classifies the flipped set of a whole-lane fault through lambda, including the pi-preimage column condition xy (x + 3y); no dependency count or determination threshold is claimed."
+    },
+    {
+      "reference": "closed PR #4392 / open PR #4610 exact full-sheet fault frontier of one Keccak round: flipping a 320-bit sheet changes 320 to 1600 output bits",
+      "relationship": "Sheet (slice) faults through a full round including chi, with a weight range depending on the state. This candidate is a lane fault through the linear layer only, with an exact state-independent flipped set of 704 bits given by a coordinate iff."
+    },
+    {
+      "reference": "closed PR #4013 sheet and row-sheet parity lumpability frontier: theta, rho, iota lump, pi swaps sheet to row-sheet",
+      "relationship": "Parity-aggregation lumpability of step mappings. This candidate is a bit-level fault classification of the composed lambda, not a parity readout or lumpability statement."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] linear layer lambda fault propagation: exact lane-flip defect classification on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits theta/rho/pi/column: a whole-lane flip at (x', y') toggles exactly the column parity at x' (one of the five column terms flips), so the theta defect at (X, Y, Z) is the xor of the lane indicator and the two neighbour-column indicators, three mutually exclusive conditions; rho reads theta at a rotated slice and pi at lane (xy (x + 3y), x), and the defect is slice-independent. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, docs 8273, under 24h) compound 0 for lambdaLaneFlipFault and laneFlipFaultFrontier; GitHub PR title search 'lambda lane flip keccak' and 'lane-flip fault keccak' returned no lane-flip-through-lambda classification, nearest priors #3400 single-lane XOR transport, #1238 theta dependency exact 11, #4392/#4610 sheet fault, #4013 lumpability, each diffed in prior_art. Families tried and rejected on dedup this round: outputByte bit packing (closed #4446), squeezeBytes fiber (closed #2243, open #4497), absorbAll block count (closed #2879), paddedBlock splice (closed #4130), rho-walk (closed #3424), iota period/support (closed #4391), Lanes4/Lanes2 bytes-read fibers (closed #3285/#2920), laneAt/bytesOfLane (closed #3127), Hasher256 streaming (open #805), xorBlockByte/xorLane identity iff (closed #2724/#3735), cross-rate padded equality (closed #1503), theta sensitivity/dependency (open #1238)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-lambda-lane-flip-fault-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-lambda-lane-flip-fault-frontier-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff classification of the flipped-bit set of a whole-lane fault through pinned KeccakBits lambda = pi o rho o theta, state- and slice-independent, 704 of 1600 bits; trivial ratio 0."
+  },
+  "limitations": "Classifies whole-lane flips through the linear layer lambda only; does not classify single-bit or sheet faults, faults through chi or a full round, or lane-word faults with a proper subset of bits flipped."
+}
