@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact absorb image frontier of EthLib Keccak: reachable states are exactly the capacity-fixed coset (formal)",
+  "claim": "For pinned EthLib KeccakBits absorb at any rate, a state b is reachable from a state a by absorbing some rate block if and only if b agrees with a at every coordinate whose FIPS 202 linear index is at least the rate. Absorb xors the block into rate bits and drops block bits at index 1600 and above, so capacity bits are invariant; conversely the block bit at each rate index below 1600 is forced to be the xor of the two state bits there, which reaches every capacity-agreeing state.",
+  "novelty": "Frontier connection: absorb is the sponge entry step of every Keccak-256/512 evaluation, and the rate/capacity split is the security boundary of the sponge construction. This gives the exact image of absorb at an arbitrary rate with no hypotheses: the reachable set from a state is precisely its capacity-fixed coset, including rates above the 1600-bit width where trailing block bits are dropped and rates below it where capacity is nonempty. Prior work proves capacity invariance (the forward inclusion), the absorb fiber law (which blocks collide), and rate-1088 specializations; none classifies the image itself, whose converse direction requires realizing every capacity-agreeing state by an explicit block built through the linear-index coordinate inverse.",
+  "prior_art": [
+    {
+      "reference": "closed PR #2109 EthLib KeccakBits absorb exact fiber law: agree iff first min(rate,1600) bits, injective iff rate at most 1600",
+      "relationship": "Fiber classification: which pairs of blocks absorb to the same state. This candidate is the image classification: which states are reachable at all from a given state, exactly those agreeing on capacity, proved by constructing a reaching block through the coordinate inverse. Neither statement is the other."
+    },
+    {
+      "reference": "closed PR #1149 Keccak sponge rate/capacity exact counting: absorb bijection, capacity invariance, squeeze fibers; #1175 capacity projection; #1267 rate bits xor, capacity untouched, double absorb cancels",
+      "relationship": "Capacity invariance is the forward inclusion of this iff, at counting/projection level or rate 1088. This candidate adds the converse at arbitrary rate with no hypotheses: every capacity-agreeing state is attained, so the image is exactly the coset, including the dropped-bits regime rate above 1600."
+    },
+    {
+      "reference": "closed PR #2977 exact absorbBlock frontier: reader fiber iff, kernel, XOR composition, sharp movable lanes, capacity invariance",
+      "relationship": "A different absorbBlock reader on the lane implementation, with fiber/kernel/composition laws. This candidate is the pinned KeccakBits bit-level absorb and classifies its image over all rates by the linear-index capacity condition."
+    },
+    {
+      "reference": "open PR #697 Keccak-f[1600] state serialization conformance: 25-lane/200-byte packing, 17-lane rate + 8-lane capacity split, absorb XOR",
+      "relationship": "Serialization conformance at the Keccak-256 rate split. This candidate is rate-generic and classifies reachable states, not packing conformance."
+    }
+  ],
+  "research_direction": "Keccak sponge absorb rate/capacity boundary: exact image classification on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits absorb/index: absorb xors block[index x y z] when index<rate and false otherwise, with index=64*(x+5y)+z<1600 at every coordinate. Forward is the capacity invariance. Reverse: define the block at position i<1600 as b xor a at the coordinates xy((i/64)%5), xy((i/64)/5), zcoord i, whose index is i; at rate coordinates absorb then outputs b, and at capacity coordinates it outputs a=b by hypothesis. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, docs 8273, under 24h) compound 0 for absorbImage/absorbImageCapacity; GitHub PR title search 'absorb image' total 0, 'absorb surjective' 0, 'absorb range' 0. Families tried and rejected on dedup this round: absorb fiber (closed #2109 exact same iff), stateBit period (closed #4541), ofString fiber (closed #2393), iota mask support (closed #4391/#1157), rhoOffset injectivity (closed #3207), registerStep bijectivity (closed #4417), theta column-parity transport (closed #1346), padding characterization (closed #619)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-absorb-image-capacity-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-absorb-image-capacity-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff classification of the image of pinned KeccakBits absorb at arbitrary rate as the capacity-fixed coset, via the explicit block construction through the index/coordinate inverse; trivial ratio 0."
+  },
+  "limitations": "Classifies the image of a single absorb step at arbitrary rate only; does not classify absorbAll/sponge images across permutation rounds, absorb fibers, or squeeze images."
+}
