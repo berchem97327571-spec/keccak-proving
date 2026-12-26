@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact shear-sector frontier of EthLib Keccak pi: preserved iff slice-constant away from the free origin lane (formal)",
+  "claim": "For a shear-invariant state a of pinned EthLib KeccakBits (a (x+y) y z = a x y z for all lanes, so every row y != 0 is constant in x and row 0 is free), pi a is shear-invariant if and only if a is slice-constant away from the origin lane: there are slice profiles p and q with a x y z = p z at the origin lane and a x y z = q z at every other lane. The origin lane is genuinely free because pi reads it only at output lane (0,0), where shear invariance is vacuous; every other lane is forced to the row-1 profile by the pi shear equations at (u,v) = (1, y-1) for rows y != 0 and at (0, 2x) then (1, 2x-1) for row 0, x != 0.",
+  "novelty": "Frontier connection: pi is the lane-permutation step of every Keccak-f[1600] round, and the shear sector (invariance under (x,y) -> (x+y,y)) is a compressed state description with only five free row profiles per slice, row 0 free and rows 1-4 constant. This gives the exact boundary of that compression under pi: preservation holds exactly for states constant on each slice away from the origin lane, so the surviving compressed descriptions are exactly two slice profiles (origin and bulk). Prior sector classifications cover linear-form, diagonal, transpose-symmetric, separable, column-constant and sheet-constant sectors and two-value sectors under theta; none classifies the shear sector, whose row-0 freedom and origin-lane exception are specific to the shear action.",
+  "prior_art": [
+    {
+      "reference": "closed PR #3908 exact linear-form sector classification census of EthLib Keccak (theta/chi preserve every direction, pi cycles directions) and #4562 exact diagonal-sector frontier",
+      "relationship": "Sectors where a depends on a linear form alpha x + beta y and z. A shear-invariant state need not depend on any linear form (row 0 is an arbitrary profile in x), and the classification here is over individual shear-invariant states under pi, with an origin-lane exception, not over directions."
+    },
+    {
+      "reference": "closed PR #4062 exact symmetric-sector classification census (transpose iff, iota preserves, theta/chi/pi/rho classified)",
+      "relationship": "Transpose-symmetric states a x y z = a y x z. Shear invariance is invariance under (x,y) -> (x+y,y), a different group action with different orbits (rows y != 0 constant, row 0 free); the pi boundary here is slice-constancy away from the origin."
+    },
+    {
+      "reference": "open PR #4498 OR-separable sector census and closed #3910/#3996 separable-sector censuses; closed #2301 column-constant and #3817 sheet-constant sector frontiers",
+      "relationship": "Separable/rectangle and constant-row/column/sheet state shapes. A shear-invariant state need not be separable or constant in any row/column/sheet direction beyond rows y != 0, and the exact pi-preservation boundary with free origin lane is not a shape census."
+    },
+    {
+      "reference": "credited PR #4565/#4585/#4620 theta two-lane/two-sheet/two-slice-value sector frontiers",
+      "relationship": "Two-value sectors under theta governed by difference constancy or column parity. This candidate is a symmetry sector under pi; no two values are involved and the forcing equations are the pi shear equations connecting rows to row 1."
+    }
+  ],
+  "research_direction": "Keccak pi lane permutation: exact shear-sector preservation frontier on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits pi: pi a x y z = a (x+3y) x z. Shear invariance a (x+y) y z = a x y z makes each row y != 0 constant in x by iterating the shear step (the step generates the row since y is invertible mod 5), leaving row 0 free. Pi shear invariance at (u,v) reads a (u+4v) (u+v) z = a (u+3v) u z. Taking u = 1, v = y-1 connects row y != 0 to row 1; taking u = 0, v = 2x reads row-0 lane x through row 2x != 0, which then connects to row 1. The origin lane a 0 0 z is read by pi only at output (0,0), so it stays free. Conversely a slice-constant-away-from-origin state has pi output q z at every lane with y != 0 and shear invariance at y = 0 is vacuous. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, under 24h, docs 8273) compound 0 for shearSectorPi; GitHub PR title search in MuncleUscles/keccak-proving: 'shear sector' 0 hits, nearest sector classifications are linear-form #3908, diagonal #4562, symmetric/transpose #4062, separable #3910/#3996/#4498, column-constant #2301, sheet-constant #3817, all diffed below; credited slugs checked (theta two-lane #4565, two-sheet #4585, two-slice #4620, chi row #2035) with no shear sector."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-shear-sector-pi-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-shear-sector-pi-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff classification of when pi preserves the shear sector of a shear-invariant EthLib Keccak state, with the origin lane free and all other lanes forced to one slice profile; trivial ratio 0."
+  },
+  "limitations": "Classifies pi preservation of the shear sector for shear-invariant states only; does not classify theta/rho/chi/iota/round preservation of the shear sector, other symmetry sectors, or pi preservation for non-shear-invariant states."
+}
