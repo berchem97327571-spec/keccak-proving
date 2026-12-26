@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact pi/rho-after-iota affine iterate periods of EthLib Keccak: identity iff 24 | n for pi, iff 64 | n for rho, every round index (formal)",
+  "claim": "For pinned EthLib KeccakBits pi, rho and iota, and every round index r and iterate count n: the n-fold iterate of pi after iota r is the identity on every state if and only if 24 divides n, and the n-fold iterate of rho after iota r is the identity on every state if and only if 64 divides n. The iota mask lives on lane (0,0), the unique pi-fixed lane and the lane with rho offset 0, so neither affine step suffers the period doubling seen for theta-after-iota or the period-eight defect of chi-after-iota.",
+  "novelty": "Frontier connection: iota is the only affine step mapping of Keccak-f[1600], injecting the round constant into lane (0,0) each round; how that injection interacts with the neighbouring linear steps under iteration determines whether affine sub-steps of a round repeat with the linear period or a doubled one. Theta-after-iota has order 384 or 192 by round-constant weight parity and chi-after-iota has period eight with a fourth-iterate defect, because those steps move or nonlinearly mix the mask lane. Pi and rho are the exceptional steps: pi fixes lane (0,0) and rho rotates it by offset 0, so the mask is invariant under both, the affine iterate is exactly the linear iterate xor the mask on odd counts, and the exact periods stay 24 and 64 for every round index r, with no hypotheses. Prior work gives the bare step period spectrum (rho 64, pi 24, chi 4, iota 2), the chi-iota and theta-iota affine iterate periods, and generalized-iota coincidence criteria; none classifies the pi-after-iota or rho-after-iota affine iterate periods.",
+  "prior_art": [
+    {
+      "reference": "open PR #4511 exact EthLib chi-iota iterate frontier: period eight, fourth-iterate defect iff; closed theta-composed-with-iota exact order 384 or 192 by round-constant weight parity",
+      "relationship": "Affine iterate periods for chi and theta composed with iota, where the step moves or nonlinearly mixes the iota mask lane and the period doubles or defects. This candidate is the complementary pi and rho cases, where the mask lane (0,0) is fixed by pi and rotated by rho offset 0, so the exact periods remain the bare linear periods 24 and 64 for every round index."
+    },
+    {
+      "reference": "closed PR #4488 exact period spectrum of EthLib Keccak step mappings: rho 64, pi 24, chi 4, iota 2; closed PR #2477/#3160 rho order 64 and pi order 24 on pinned EthLib KeccakBits",
+      "relationship": "Bare linear/nonlinear step orders with no iota injection. This candidate composes pi and rho with iota r at an arbitrary round index and proves the affine iterate is the identity exactly at multiples of the bare period, which requires the mask-invariance and odd-count mask term analysis absent from the bare orders."
+    },
+    {
+      "reference": "closed PR #3046 generalized iota exact frontier: pi iff lane (0,0), rho iff rotl rc offset = rc, theta and chi iff rc = 0",
+      "relationship": "Single-step coincidence criteria for a generalized iota mask against each step mapping. This candidate iterates the concrete pi-after-iota and rho-after-iota compositions and classifies all iterate counts giving the identity, for every round index."
+    },
+    {
+      "reference": "closed PR #4391 exact EthLib Keccak iota frontier: seven-position support, involution, mask-equality iff, exact minimal period 255",
+      "relationship": "Iota alone: support, involution and round-index period of the mask. This candidate fixes the round index and varies the iterate count of pi/rho composed with iota, classifying identity iterates by divisibility of n by 24 resp. 64."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] affine step iterates: exact periods of pi and rho composed with the iota round-constant injection on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits pi/rho/iota: iota r a = a xor mask r with mask supported on lane (0,0); pi fixes that lane and rhoOffset (0,0) = 0, so pi and rho both fix the mask, giving affine iterate = linear iterate xor mask on odd n. Pi has exact order 24 (24-cycle on non-origin lanes, origin fixed) and rho exact order 64 (lane (1,0) has offset 1), and both periods are even, so the mask term vanishes exactly when the linear iterate is the identity. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, docs 8273, under 24h) compound 0 for piIotaAffineIteratePeriod, rhoIotaAffineIteratePeriod and keccakPiRhoIotaIterate; GitHub PR title search 'pi iota iterate', 'rho iota iterate', 'pi-after-iota', 'rho-after-iota' and 'affine iterate period' in MuncleUscles/keccak-proving returned no pi/rho-after-iota iterate period classification, nearest priors #4511 chi-iota iterate period eight, theta-iota order 384/192, #4488 step period spectrum, #3046 generalized iota coincidence, #2477/#3160 rho/pi bare orders, each diffed in prior_art. Families rejected on dedup this round: ofString fiber/threshold (#2393), pi/rho bare order (#2477/#3160/#3906), outputByte/squeeze period and fiber (#2243/#4497), rhoPosition walk (#3424), byteBits codec (#2276), theta correction/column-plane image (#4354/#3598), roundConstantBit support/period (#4391), registerStep bijective (#4417), absorb fiber (#2109), paddedBlock splice (#4130)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-pi-rho-iota-affine-iterate-period-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-pi-rho-iota-affine-iterate-period-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Joint exact period classification of the two affine iterates pi-after-iota (identity iff 24 | n) and rho-after-iota (identity iff 64 | n) on pinned EthLib KeccakBits, for every round index r and with no hypotheses; trivial ratio 0."
+  },
+  "limitations": "Classifies iterates of the two affine sub-steps pi-after-iota and rho-after-iota only; does not classify iterates of a full round or of lambda-after-iota, where theta moves the mask lane and the period is not the bare linear period."
+}
