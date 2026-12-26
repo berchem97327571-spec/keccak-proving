@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact slice-dilation sector frontier of EthLib Keccak theta: preserved iff column parity period-2 in z (formal)",
+  "claim": "For a slice-dilation-invariant state a of pinned EthLib KeccakBits (a x y (3z mod 64) = a x y z for all lanes and slices), theta a is dilation-invariant if and only if the column parity of a is period-2 in the slice coordinate: column a x (z+2 mod 64) = column a x z for every column x and slice z. The theta correction at slice 3z reads column parity at 3z-1 while the correction at slice z reads it at z-1, so preservation forces c_t(3w-1) = c_t(w-1) for all t and w; combined with dilation invariance c_t(3u) = c_t(u) (instantiated at w = 43(z+3), using 3*43 = 1 mod 64) this collapses column parity to period 2, and period-2 column parity conversely makes the two corrections agree since 3z+63 = (z+63) + 2z.",
+  "novelty": "Frontier connection: theta is the diffusion step of every Keccak-f[1600] round and the only step reading column parity at a shifted slice (z-1), which is exactly what breaks slice-dilation symmetry. A dilation-invariant state is a compressed description constant on the orbits of z -> 3z mod 64. This gives the exact boundary of that compression under theta: preservation holds exactly when column parity is period-2 in z, because the two affine slice maps theta forces on column parity generate translation by 2. Prior sector work covers linear-form, diagonal, transpose-symmetric, separable and two-value sectors and slice-period sectors; none classifies the dilation sector, whose obstruction is the shifted column-parity read.",
+  "prior_art": [
+    {
+      "reference": "submission keccak-slice-period-sector-and-exact-frontier in novelty_index and closed theta period-spectrum work on z-periodic sectors #4358",
+      "relationship": "Slice-period sectors (invariance under z -> z+d), which every step preserves or transports. Dilation invariance under z -> 3z is a multiplicative symmetry, not a period; theta breaks it through the z-1 column-parity read, and the exact surviving condition is period-2 column parity."
+    },
+    {
+      "reference": "closed PR #3908 linear-form sector classification, #4562 diagonal-sector frontier, #4062 symmetric-sector census",
+      "relationship": "Lane-coordinate symmetry sectors (linear forms, diagonals, transpose). This candidate is a slice-coordinate dilation sector under theta; the forcing mechanism is the affine slice maps on column parity, not lane-orbit structure."
+    },
+    {
+      "reference": "credited PR #4620 theta two-slice-value sector frontier (preserved iff pattern difference constant or zero column parity) and #4565/#4585 theta two-lane/two-sheet-value frontiers",
+      "relationship": "Two-value sectors under theta governed by pattern difference and column parity of the difference. A dilation-invariant state need not take two slice patterns, and the condition here is period-2 column parity of the state itself, forced by comparing theta corrections at slices 3z and z."
+    },
+    {
+      "reference": "closed PR #3517 multiplicative-scaling equivariance frontier of EthLib Keccak (pi always, chi iff multiplier 0 or power of two, theta classified)",
+      "relationship": "Equivariance of steps under coordinate scaling as maps on all states. This candidate classifies, for an individual dilation-invariant state, exactly when theta preserves its dilation sector, in terms of period-2 column parity; it is a sector-preservation boundary, not an equivariance census over multipliers."
+    }
+  ],
+  "research_direction": "Keccak theta slice mixing: exact slice-dilation sector preservation frontier on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits theta/column: theta a x y z = a x y z xor column a (x-1) z xor column a (x+1) (z-1). Dilation invariance a x y (3z) = a x y z gives column parity dilation invariance c_t(3u) = c_t(u) directly. Theta at slice 3z therefore equals a x y z xor c_{x-1}(z) xor c_{x+1}(3z-1), while theta at slice z reads c_{x+1}(z-1); preservation for all x is exactly c_t(3w-1) = c_t(w-1) for all t, w. Taking w = 43(z+3) (43 is the inverse of 3 mod 64) gives c_t(z+2) = c_t(43z) = c_t(z), period 2. Conversely period-2 column parity iterated z times gives c_t(3z+63) = c_t(z+63) since the arguments differ by 2z. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, under 24h, docs 8273) compound 0 for zScalingTheta and sliceDilationTheta; GitHub PR title search in MuncleUscles/keccak-proving: 'z-scaling' 0, 'slice-scaling' 0, 'dilation sector' 0, nearest are slice-period sector submission, linear-form sector #3908, diagonal sector #4562, symmetric sector #4062 and theta two-slice-value #4620, all diffed below; credited slugs checked (theta two-lane #4565, two-sheet #4585, two-slice #4620, chi row #2035) with no dilation sector."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-zdilation-sector-theta-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-zdilation-sector-theta-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff classification of when theta preserves the slice-dilation sector of a dilation-invariant EthLib Keccak state, via the affine maps z -> 3z and z -> 3z-2 generating translation by 2 on column parity; trivial ratio 0."
+  },
+  "limitations": "Classifies theta preservation of the z -> 3z dilation sector for dilation-invariant states only; does not classify other dilation multipliers, rho/pi/chi/iota/round preservation of the dilation sector, or theta preservation for non-dilation-invariant states."
+}
