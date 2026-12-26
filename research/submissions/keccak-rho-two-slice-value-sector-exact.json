@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact two-slice-value sector frontier of EthLib Keccak rho: preserved iff patterns differ in at most one lane (formal)",
+  "claim": "For slice patterns P and Q, rho of pinned EthLib KeccakBits preserves the two-slice-value sector for every state whose 64 slices each equal P or Q if and only if P and Q differ in at most one lane position. Rho reads output slice z from the 25 distinct input slices z minus rhoOffset x y, one per lane, so one Q slice among P slices yields three output slices: P itself (offset 4 never occurs), and the one-position mixes toward Q at any two positions where P and Q differ; conversely, when P and Q differ in at most one position every output slice entry is entrywise P or Q with disagreement possible only at that position, so every output slice is P or Q.",
+  "novelty": "Frontier connection: rho is the lane-rotation step of every Keccak-f[1600] round and the only step that mixes slices, reading each output slice from 25 distinct input slices; a two-slice-value state is a compressed state description with only two distinct 25-bit slice patterns. This gives the exact boundary of that compression under rho: preservation for all such states holds exactly when the two patterns differ in at most one lane position, so slice compression survives rho only in the near-diagonal case. Prior work classifies two-slice-value sectors under theta (pattern difference constant or zero column parity, in judging), two-lane-value sectors under theta (credited), iota and rho, and two-sheet-value sectors under theta (credited); none classifies the two-slice-value sector under rho, whose condition is governed by offset distinctness and forces at most one differing position.",
+  "prior_art": [
+    {
+      "reference": "open PR #4620 exact two-slice-value sector frontier of EthLib Keccak theta (preserved iff pattern difference constant or zero column parity)",
+      "relationship": "Theta, governed by column parity coupling slices z and z-1, with a constant-difference condition allowing patterns differing everywhere. This candidate is rho, the slice-mixing rotation step: because rho reads 25 distinct input slices into one output slice, preservation forces P and Q to differ in at most one position, proved by the one-Q-slice three-output-slice witness rather than a parity argument."
+    },
+    {
+      "reference": "credited PR #4565 theta two-lane-value sector and #4585 theta two-sheet-value sector; in-judging rho two-lane-value sector #4613 (both lane values period two and agree in constancy); merit-rejected iota two-lane-value sector #4602",
+      "relationship": "Lane-value and sheet-value sectors, and rho acting on lane values where rotations of a lane value stay within two values exactly in the period-two case. This candidate is slice patterns under rho: the sector unit is a whole 25-bit slice, rho mixes 25 different slices into one, and the exact condition is at most one differing lane position between the patterns, not period or constancy of lane values."
+    },
+    {
+      "reference": "closed PR #3730 exact slice-mask sector frontier (pi/chi preserve every mask, theta/rho/lambda iff mask 0 or all ones, iotaWith iff rc submask)",
+      "relationship": "Mask sectors: states supported inside a fixed slice mask, preserved or expelled as a shape. A two-slice-value state need not be mask-supported, and this classification is over pairs of slice patterns and their Hamming distance (at most one), not over masks."
+    },
+    {
+      "reference": "closed PR #3424 exact rho-walk frontier (24-periodic walk hits every non-origin lane once, triangular rhoOffset) and closed PR #3207 rho-offset collision frontier (equal rhoOffsets iff same lane)",
+      "relationship": "The rho offset table itself: walk periodicity, triangular values, offset injectivity. This candidate uses only offset distinctness and that offset 4 is absent as ingredients; it classifies, for each pair of slice patterns, exactly when rho preserves the two-slice-value sector, which neither the walk nor the collision result states."
+    }
+  ],
+  "research_direction": "Keccak rho lane rotation: exact two-slice-value sector preservation frontier on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits rho/rhoOffset: rho a x y z reads a x y at slice z - rhoOffset x y, the 25 offsets are pairwise distinct and none equals 4 (both finite checks in the proof). With exactly one Q slice w and all other slices P, output slice w + rhoOffset x1 y1 is P except at lane (x1,y1) where it is Q, similarly for a second differing lane, and output slice w + 4 is exactly P since no lane has offset 4; three pairwise distinct output slices expel the state from any two-pattern sector. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, docs 8273) compound 0 for rhoTwoSliceValueSector; GitHub PR title search 'rho two-slice' total 0, 'slice-value rho' total 0, 'two-slice value' only theta #4620 and 'rho slice sector' only slice-mask #3730 (both diffed below). Earlier families tried this round and rejected on dedup: stateBit period (closed #4541, exact same iff), ofString fiber (closed #2393), iota/round-constant period (closed #4391/#4417), rhoPosition walk (closed #3424), padding length (closed #4398/#2674)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rho-two-slice-value-sector-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-rho-two-slice-value-sector-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff classification of when rho of pinned EthLib KeccakBits preserves a two-slice-value sector, via the distinct-offset one-Q-slice expulsion witness producing P and two one-position mixes; trivial ratio 0."
+  },
+  "limitations": "Classifies preservation of a two-slice-value sector by rho only; does not classify theta/pi/chi/iota or full-round preservation, three-or-more slice patterns, or two-lane/two-sheet sectors under rho."
+}
