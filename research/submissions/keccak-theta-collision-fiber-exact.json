@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact theta collision fiber of EthLib Keccak: theta A = theta B iff the difference is row-constant and satisfies the two-tap recurrence (formal)",
+  "claim": "For pinned EthLib KeccakBits theta, theta a = theta b if and only if the pointwise difference D x y z = a x y z xor b x y z is independent of the row coordinate y, and its plane profile satisfies D x 0 z = D (xy (x+4)) 0 z xor D (xy (x+1)) 0 (zcoord (z+63)) for every column x and slice z. Theta is the only non-injective step mapping of Keccak-f[1600], so this classifies exactly which pairs of states collide through theta, and hence through the linear layer lambda = pi o rho o theta, with no hypotheses on a or b.",
+  "novelty": "Frontier connection: theta is the diffusion step whose column-parity correction makes the Keccak linear layer non-injective; rho, pi, chi and iota are permutations, so every collision of lambda, and the kernel dimension behind its rational canonical form, comes from theta alone. This gives the exact collision fiber of pinned theta as a single iff: the difference of two colliding states must be row-constant and its plane profile must satisfy the two-tap recurrence D[x,z] = D[x-1,z] xor D[x+1,z-1], and every such difference does collide. Prior work classifies the theta correction image and its fiber size, the column-parity map fiber, generalized theta width/offset kernels, and joint fixed points of theta with pi or lambda; none classifies the pinned theta collision fiber itself by the row-constant two-tap recurrence.",
+  "prior_art": [
+    {
+      "reference": "closed PR #4354 exact theta correction image and fiber frontier: even-weight corrections exactly twice, odd never",
+      "relationship": "Image and fiber size of the correction map a |-> theta a xor a. This candidate classifies the fiber of theta itself: which pairs (a, b) collide, by row-constancy of the difference plus the two-tap recurrence; no correction image or fiber count is claimed."
+    },
+    {
+      "reference": "closed PR #3280/#3431 EthLib Keccak column-parity map exact frontier: additivity, surjectivity, kernel iff, every fiber bijects with the first",
+      "relationship": "Fiber of the column-parity readout map a |-> column a. This candidate is the fiber of the theta step mapping on the full 1600-bit state, where the difference must be row-constant and satisfy a recurrence coupling neighbouring columns and slices."
+    },
+    {
+      "reference": "closed PR #840 exact theta width fiber law; closed PR #2761 exact singular kernel of generalized Keccak theta by rotation offset",
+      "relationship": "Generalized theta families varying row count, lane width or rotation offset, with injectivity thresholds and period-3d profile parametrization. This candidate is the pinned EthLib theta at width 64 and five rows, classifying its exact collision pairs by the concrete two-tap recurrence on the difference profile."
+    },
+    {
+      "reference": "open PR #2564 exact joint fixed-point frontier of theta and pi; closed PR #4325 joint fixed-point frontier of theta and lambda",
+      "relationship": "States fixed by theta together with pi or lambda. This candidate classifies all colliding pairs for theta alone, most of which are not fixed points of any step mapping."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] linear layer theta collision structure: exact fiber classification on pinned EthLib KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned EthLib KeccakBits theta/column: theta a = theta b pointwise iff D x y z equals the xor of the two neighbouring column parities of D, whose right side is independent of y, forcing D row-constant; a row-constant column parity is the profile bit itself (five equal bits), giving the two-tap recurrence, and both conditions are sufficient by the same pointwise identity. Dedup 2026-12-27: novelty_index (refreshed 2026-12-26, docs 8273, under 24h) compound 0 for thetaCollisionFiber and thetaKernelRecurrence; GitHub PR title search 'theta fiber keccak', 'theta collision keccak' and 'theta kernel recurrence keccak' returned no pinned theta collision-fiber classification, nearest priors #4354 correction image/fiber, #3280 column-parity map fiber, #840 generalized theta width fiber, #2761 generalized theta singular kernel, #2564 joint theta-pi fixed points, each diffed in prior_art. Families rejected on dedup this round: stateBit period (closed #4541), pad10*1 padding length (closed #4398/#1306), theta column/plane parity transport (closed #1346/#3746), rhoOffset injectivity (closed #3207/#3693), round-constant period 255 (closed #4417/#4391), chi linear structures (closed #624/#3382)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-collision-fiber-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-theta-collision-fiber-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff classification of the pinned EthLib KeccakBits theta collision fiber: row-constant difference plus two-tap plane recurrence, no hypotheses; trivial ratio 0."
+  },
+  "limitations": "Classifies collisions of pinned theta (and hence of lambda, since rho and pi are bijective) only; does not count the fiber, parametrize the recurrence solutions, or classify collisions of a full round, where chi and iota restore injectivity."
+}
